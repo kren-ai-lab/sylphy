@@ -76,3 +76,20 @@ plots/
 # Others
 other/
 results/
+
+# Tutorial runtime artifacts; keep the source ABP table and its metadata
+tutorials/outputs/
+tutorials/.cache/
+tutorials/models/
+tutorials/embeddings/
+tutorials/**/models--*/
+tutorials/**/*.parquet
+tutorials/**/*.safetensors
+tutorials/**/*.pt
+tutorials/**/*.pth
+tutorials/**/*.ckpt
+tutorials/**/*.bin
+!tutorials/data/
+!tutorials/data/demo_ABP/
+!tutorials/data/demo_ABP/abp_sequences.csv
+!tutorials/resources/aaindex_encoders.csv

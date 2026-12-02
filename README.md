@@ -180,6 +180,10 @@ Useful environment variables:
 - [DEVELOPMENT.md](DEVELOPMENT.md) for local setup, tests, architecture, and contribution notes
 - [examples/README.md](examples/README.md) for the examples index and runnable scripts/notebooks
 
+## Tutorials
+
+The [Sylphy tutorials](tutorials/README.md) follow the same antibacterial peptide observations through classical sequence encoders, pretrained ESM2 embeddings, and dimensionality reduction. Start with [01 — sequence encoders](tutorials/01_sequence_encoders.ipynb), then [02 — protein language model embeddings](tutorials/02_protein_language_model_embeddings.ipynb), and [03 — reduction and visualization](tutorials/03_reduction_and_visualization.ipynb). The tutorial README covers local installation, model requirements, and data attribution.
+
 ## Citation
 
 If you use Sylphy in your research, please cite:

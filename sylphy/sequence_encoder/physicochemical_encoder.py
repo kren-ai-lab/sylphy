@@ -2,15 +2,11 @@
 
 from __future__ import annotations
 
-import io
 import logging
-from pathlib import Path
+from importlib.resources import files
 
-import niquests as requests
 import polars as pl
 
-from sylphy.constants import BASE_URL_AAINDEX, BASE_URL_CLUSTERS_DESCRIPTORS
-from sylphy.core import get_config
 from sylphy.exceptions import SylphyRuntimeError
 
 from .encoder_base import EncoderBase, encode_physicochemical
@@ -60,38 +56,8 @@ class PhysicochemicalEncoder(EncoderBase):
             self.__logger__.error(msg)
             raise ValueError(msg)
 
-        base_url = BASE_URL_AAINDEX if type_descriptor == "aaindex" else BASE_URL_CLUSTERS_DESCRIPTORS
-
-        cfg = get_config()
-        cache_dir = Path(cfg.cache_paths.data()) / type_descriptor
-        cache_dir.mkdir(parents=True, exist_ok=True)
-        self.__logger__.info("Using cache directory at: %s", cache_dir)
-
-        filename = base_url.split("/")[-1]
-        filepath = cache_dir / filename
-        self.__logger__.info("Using descriptor file %s", filepath)
-
-        if not filepath.exists():
-            try:
-                self.__logger__.warning("Descriptor file not found. Downloading from %s", base_url)
-                with requests.Session() as sess:
-                    resp = sess.get(base_url, timeout=60)
-                    resp.raise_for_status()
-                    raw_text = (resp.content or b"").decode("utf-8")
-                df = pl.read_csv(io.StringIO(raw_text))
-                df.write_csv(filepath)
-                self.__logger__.info("Descriptor cached at %s", filepath)
-            except Exception as e:
-                self.__logger__.error("Failed to download descriptor file: %s", e)
-                msg = "Failed to load or download descriptor file."
-                raise SylphyRuntimeError(msg) from e
-
-        try:
-            df = pl.read_csv(filepath)
-        except Exception as e:
-            self.__logger__.error("Failed to read descriptor file from cache: %s", e)
-            msg = "Failed to read cached descriptor file."
-            raise SylphyRuntimeError(msg) from e
+        filename = "aaindex_encoders.csv" if type_descriptor == "aaindex" else "cluster_encoders.csv"
+        df = pl.read_csv(files("sylphy.resources").joinpath(filename).read_bytes())
 
         # First column is the residue key
         residue_col = df.columns[0]

@@ -2,7 +2,7 @@
 
 This guide covers local setup, day-to-day commands, and the code structure behind Sylphy.
 
-## Local Setup
+## Local setup
 
 Sylphy uses `uv` for environment management and `taskipy` for common developer commands.
 
@@ -28,7 +28,7 @@ pip install -e ".[all]"
 Note: `pip` does not install dependency groups, so the dev tooling
 (`ruff`, `pytest`, `taskipy`, ...) needs `uv sync` or a manual install.
 
-## Common Commands
+## Common commands
 
 Run tests:
 
@@ -63,7 +63,7 @@ uv run sylphy --help
 uv run sylphy --version
 ```
 
-## Project Layout
+## Project layout
 
 ```text
 sylphy/
@@ -81,7 +81,7 @@ tests/                    # Mirrors the source tree
 examples/                 # Scripts and notebooks for manual exploration
 ```
 
-## Design Rules
+## Design rules
 
 - Keep the public API small and explicit.
 - Avoid side effects on import.
@@ -96,9 +96,9 @@ Core factory entry points:
 - `create_embedding(...)`
 - `reduce_dimensionality(...)`
 
-## Testing Notes
+## Testing notes
 
-The test suite is designed to run offline.
+The test suite runs offline.
 
 - Hugging Face and PyTorch interactions are mocked in tests.
 - Test layout mirrors the source layout.
@@ -129,7 +129,7 @@ Adding a new reduction method:
 3. Include it in public availability helpers.
 4. Add tests under `tests/reductions/`.
 
-## Environment Variables
+## Environment variables
 
 Useful variables while developing:
 
@@ -139,6 +139,6 @@ Useful variables while developing:
 - `SYLPHY_SEED` to set a reproducibility seed
 - `SYLPHY_LOG_LEVEL`, `SYLPHY_LOG_FILE`, `SYLPHY_LOG_JSON` for logging behavior
 
-## Additional Context
+## Additional context
 
 For more architecture detail, see [CLAUDE.md](CLAUDE.md).

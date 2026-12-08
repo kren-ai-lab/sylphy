@@ -1,4 +1,4 @@
-# Sylphy 🧬
+# Sylphy
 [![PyPI](https://img.shields.io/pypi/v/sylphy?style=flat-square)](https://pypi.org/project/sylphy/)
 [![PyVersions](https://img.shields.io/pypi/pyversions/sylphy?style=flat-square)](https://github.com/kren-ai-lab/sylphy)
 [![Tests](https://img.shields.io/github/actions/workflow/status/kren-ai-lab/sylphy/tests.yml?style=flat-square)](https://github.com/kren-ai-lab/sylphy/actions/workflows/tests.yml)
@@ -44,7 +44,7 @@ On Fedora or RHEL systems:
 sudo dnf install gcc gcc-c++ python3-devel
 ```
 
-## Quick Start
+## Quick start
 
 Classical sequence encoding:
 
@@ -175,7 +175,7 @@ Useful environment variables:
 - `SYLPHY_DEVICE` to force `cpu` or `cuda`
 - `SYLPHY_MODEL_<NAME>` to override a registered model path
 
-## Learn More
+## Learn more
 
 - [DEVELOPMENT.md](DEVELOPMENT.md) for local setup, tests, architecture, and contribution notes
 - [examples/README.md](examples/README.md) for the examples index and runnable scripts/notebooks
@@ -210,6 +210,6 @@ Machine-readable metadata lives in [CITATION.cff](CITATION.cff).
 
 ## Acknowledgements
 
-Built with the Hugging Face Transformers ecosystem, the Meta ESM-C SDK, and the broader scientific Python stack including scikit-learn, PyTorch, UMAP, and ClustPy.
+Built with the Hugging Face Transformers ecosystem, the Meta ESM-C SDK, and the scientific Python stack, including scikit-learn, PyTorch, UMAP, and ClustPy.
 
 Developed by **KREN AI Lab** at Universidad de Magallanes, Chile.

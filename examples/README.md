@@ -11,7 +11,7 @@ This directory contains runnable scripts for the main Sylphy workflows.
 - [`encoder_sequences_using_sylphy.py`](encoder_sequences_using_sylphy.py): batch-oriented encoder example for training and test datasets.
 - [`extract_embedding_using_sylphy.py`](extract_embedding_using_sylphy.py): batch-oriented embedding extraction example for train/test splits.
 
-## Running Examples
+## Running examples
 
 ```bash
 uv run python examples/1_quick_start_encoders.py

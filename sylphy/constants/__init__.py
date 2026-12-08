@@ -29,8 +29,6 @@ from .tool_constants import (
     _ENV_PREFIX as SYLPHY_ENV_PREFIX,
 )
 from .tool_constants import (
-    BASE_URL_AAINDEX,
-    BASE_URL_CLUSTERS_DESCRIPTORS,
     LIST_DESCRIPTORS_SEQUENCE,
     LIST_DESCRIPTORS_SEQUENCE_NON_NUMERIC,
     LIST_RESIDUES,
@@ -42,8 +40,6 @@ from .tool_constants import (
 )
 
 __all__ = [
-    "BASE_URL_AAINDEX",
-    "BASE_URL_CLUSTERS_DESCRIPTORS",
     "LIST_DESCRIPTORS_SEQUENCE",
     "LIST_DESCRIPTORS_SEQUENCE_NON_NUMERIC",
     "LIST_RESIDUES",

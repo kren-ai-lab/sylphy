@@ -5,10 +5,6 @@ from __future__ import annotations
 # Environment variable prefix used across the project (e.g., SYLPHY_CACHE_ROOT)
 _ENV_PREFIX: str = "SYLPHY_"
 
-# Remote sources for descriptor tables used by encoders
-BASE_URL_AAINDEX: str = "https://raw.githubusercontent.com/ProteinEngineering-PESB2/data_and_info/refs/heads/main/aaindex_processed/aaindex_encoders.csv"
-BASE_URL_CLUSTERS_DESCRIPTORS: str = "https://raw.githubusercontent.com/ProteinEngineering-PESB2/data_and_info/refs/heads/main/cluster_based_encoder/cluster_encoders.csv"
-
 # Canonical amino acids (20). Keep this as the default set to avoid ambiguity.
 LIST_RESIDUES: tuple[str, ...] = (
     "A",

@@ -76,3 +76,4 @@ plots/
 # Others
 other/
 results/
+!sylphy/resources/*.csv

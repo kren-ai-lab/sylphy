@@ -202,11 +202,11 @@ If you use Sylphy in your research, please cite:
 ```
 
 The DOI above always points to the latest version. To cite a specific release, use its version DOI from the [Zenodo record](https://doi.org/10.5281/zenodo.21819735).
-Machine-readable metadata lives in [CITATION.cff](CITATION.cff).
+Machine-readable metadata lives in [CITATION.cff](https://github.com/kren-ai-lab/sylphy/blob/main/CITATION.cff).
 
 ## License
 
-**MIT**. See [LICENSE](LICENSE).
+**MIT**. See [LICENSE](https://github.com/kren-ai-lab/sylphy/blob/main/LICENSE).
 
 ## Acknowledgements
 

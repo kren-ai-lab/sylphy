@@ -328,20 +328,20 @@ No pooling strategy is presented as intrinsically superior.
 The tutorial also explores different hidden-state selections, including:
 
 ```python
-layers="last"
-layers="last4"
-layers=0
-layers=1
-layers=[...]
-layers="all"
+layers = "last"
+layers = "last4"
+layers = 0
+layers = 1
+layers = [...]
+layers = "all"
 ```
 
 When several layers are selected, they can be combined through:
 
 ```python
-layer_agg="mean"
-layer_agg="sum"
-layer_agg="concat"
+layer_agg = "mean"
+layer_agg = "sum"
+layer_agg = "concat"
 ```
 
 `mean` and `sum` preserve the hidden dimension.
@@ -423,7 +423,7 @@ The tutorial inspects the available reducer registry rather than assuming that t
 The main comparisons use:
 
 ```python
-preprocess="standardize"
+preprocess = "standardize"
 ```
 
 The notebook also demonstrates that preprocessing changes the geometry supplied to the reducer.
@@ -578,18 +578,19 @@ Low-dimensional separation is not treated as proof of biological significance or
 
 # Requirements
 
-Use Python 3.11-3.14. From the Sylphy repository root, use `uv` to install the local package with the embedding and reduction extras, then launch Jupyter with the plotting tools:
+Use Python 3.11-3.14. From the Sylphy repository root, use `uv` to install the local package with all extras plus the tutorial-only dependencies, then launch Jupyter from `tutorials/`:
 
 ```bash
-uv sync --extra embeddings --extra reductions
-uv run --with jupyterlab --with ipykernel --with matplotlib jupyter lab
+uv sync --group tutorials --all-extras
+cd tutorials
+uv run jupyter lab
 ```
 
 The optional `reductions` dependencies include UMAP and may require native build tools. PyTorch 2.10 or newer is declared by the `embeddings` extra; install a CPU or CUDA build compatible with your system using the [official PyTorch selector](https://pytorch.org/get-started/locally/). A CUDA driver and a matching PyTorch CUDA build are required for GPU execution. The notebooks choose CPU with FP32 when CUDA is unavailable; CUDA uses FP16.
 
 The ESM2-T6 examples use the `facebook/esm2_t6_8M_UR50D` checkpoint. Weights can be downloaded by Sylphy on first use and are stored in the ignored Hugging Face cache under `tutorials/.cache/` unless `HF_HOME` points elsewhere. Reuse an existing checkpoint when available. Larger PLM family examples in Tutorial 02 are explanatory and optional. Physicochemical encoding uses the bundled AAIndex property copied into Sylphy's local cache. See [Sylphy configuration](../README.md#configuration) for cache settings.
 
-Launch Jupyter from the repository root or `tutorials/` and select a kernel that imports Sylphy 1.2.2 from this checkout. Each notebook prints the validated and imported versions, package path, and output directory in its first setup cell.
+Launch Jupyter from `tutorials/` and select a kernel that has Sylphy installed (the `tutorials` dependency group). Notebooks expect `tutorials/` as the working directory, which is the default when launched from Jupyter or run with `pytest --nbmake`.
 
 # Repository layout and data provenance
 

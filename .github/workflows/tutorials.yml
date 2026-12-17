@@ -1,0 +1,36 @@
+name: tutorials
+
+on:
+  push:
+    paths:
+      - "sylphy/**"
+      - "tutorials/**"
+      - "pyproject.toml"
+      - "uv.lock"
+      - ".github/workflows/tutorials.yml"
+  pull_request:
+    paths:
+      - "sylphy/**"
+      - "tutorials/**"
+      - "pyproject.toml"
+      - "uv.lock"
+      - ".github/workflows/tutorials.yml"
+  workflow_dispatch:
+
+jobs:
+  tutorials:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: astral-sh/setup-uv@07a047e608db84b3d8c06cd9a7c7dcc9c355c18e # v10.3.2
+        with:
+          python-version: "3.12"
+      - name: Cache Hugging Face models
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: tutorials/.cache
+          key: tutorials-hf-esm2-t6-8m
+      - name: Install dependencies
+        run: uv sync --group tutorials --all-extras
+      - name: Execute tutorial notebooks
+        run: uv run pytest --nbmake tutorials/

@@ -82,6 +82,12 @@ reductions = [
 ]
 
 [dependency-groups]
+tutorials = [
+    "ipykernel>=6.29",
+    "jupyterlab>=4.2",
+    "matplotlib>=3.9",
+    "nbmake>=1.5",
+]
 dev = [
     "jsonschema>=4.26.0",
     "pyrefly>=1.0.0",
@@ -136,6 +142,17 @@ ignore = ["COM812", "CPY001", "D203", "D213", "N802", "N803", "N806", "PLR0913",
     "T201",    # examples print result snippets by design
 ]
 
+"tutorials/*" = [
+    "ANN",     # type annotations not required in notebooks
+    "D",       # docstrings not required in notebooks
+    "E402",    # SYLPHY_CACHE_ROOT must be set before importing sylphy
+    "EM",      # inline exception messages are fine in notebooks
+    "PLR2004", # small referential checks against literal sizes
+    "S101",    # lightweight runtime checks are fine in notebooks
+    "T201",    # notebooks print results by design
+    "TRY003",  # inline exception messages are fine in notebooks
+]
+
 [tool.pyrefly]
 # Without a config section Pyrefly falls back to the `basic` preset, which
 # silences most of its checks; `default` is the real baseline.
@@ -143,10 +160,10 @@ preset = "default"
 project-includes = ["sylphy", "tests"]
 
 [tool.taskipy.tasks]
-sort-imports = "ruff check --fix --select I,F401 sylphy/ tests/ examples/"
-format = "task sort-imports && ruff format sylphy/ tests/ examples/"
-lint = "ruff check sylphy/ tests/ examples/"
-lint-fix = "ruff check --fix sylphy/ tests/ examples/"
+sort-imports = "ruff check --fix --select I,F401 sylphy/ tests/ examples/ tutorials/"
+format = "task sort-imports && ruff format sylphy/ tests/ examples/ tutorials/"
+lint = "ruff check sylphy/ tests/ examples/ tutorials/"
+lint-fix = "ruff check --fix sylphy/ tests/ examples/ tutorials/"
 test = "pytest -q"
 test-v = "pytest -v"
 test-cov = "pytest --cov=sylphy --cov-report=html"
